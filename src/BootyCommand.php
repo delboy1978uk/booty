@@ -19,7 +19,7 @@ class BootyCommand extends Command
         $this->booty = new AssetManager();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         parent::configure();
         $this->setName('deploy');
