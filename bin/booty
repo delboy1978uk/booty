@@ -27,6 +27,7 @@ if (empty($config)) {
 
     $app = new Application('Booty Asset Manager');
     $app->setHelperSet($helperSet);
-    $app->add($booty);
+    // Symfony Console 7.4 added addCommand() and 8.0 removed add(); booty runs on the app's console version (#433)
+    method_exists($app, 'addCommand') ? $app->addCommand($booty) : $app->add($booty);
     $app->run();
 }
